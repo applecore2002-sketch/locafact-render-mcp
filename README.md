@@ -2,7 +2,7 @@
 
 ![LocaFact Render Edge API](https://locafact.com/v1/img?template=og-saas&badge=EDGE+WASM+MCP+SERVER&title=Deterministic+PNG+%26+OpenGraph+API+for+AI+Agents&subtitle=14+commercial+templates+rendered+in+~100ms+on+Cloudflare+Edge&brand=locafact.com&metricLabel=LATENCY&metricValue=~100ms)
 
-Deterministic **PNG & OpenGraph image rendering API** and **Streamable HTTP MCP Server** running on Cloudflare Edge (`@resvg/resvg-wasm` + static typography — zero Puppeteer, ~100ms cold/warm edge latency).
+Deterministic **PNG & OpenGraph image rendering API** and **MCP Server** (native **Streamable HTTP** + local **stdio** bridge) powered by `@resvg/resvg-wasm` + static typography on Cloudflare Edge (~100ms cold/warm edge latency, zero Puppeteer).
 
 - **Live Studio (No Signup Required):** https://locafact.com/
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
@@ -11,9 +11,9 @@ Deterministic **PNG & OpenGraph image rendering API** and **Streamable HTTP MCP 
   - [LocaFact Forms API](https://locafact.com/2) — Static Form Backend
   - [WPExport](https://locafact.com/3) — WordPress Theme Exporter
 
-## MCP Client Configuration (Claude Desktop / Cursor / Windsurf)
+## Option 1: Remote Streamable HTTP (Zero Local Install)
 
-Connect directly via Streamable HTTP without running any local Node/Docker process:
+Connect Claude Desktop, Cursor, or Windsurf directly to the Cloudflare Edge MCP endpoint:
 
 ```json
 {
@@ -25,11 +25,36 @@ Connect directly via Streamable HTTP without running any local Node/Docker proce
 }
 ```
 
+## Option 2: Local Stdio MCP Bridge (Node.js 18+)
+
+Run the lightweight zero-dependency stdio-to-Streamable-HTTP bridge included in this repository (`index.mjs`):
+
+```json
+{
+  "mcpServers": {
+    "locafact-render": {
+      "command": "npx",
+      "args": ["-y", "github:applecore2002-sketch/locafact-render-mcp"]
+    }
+  }
+}
+```
+
+Optional environment variables:
+- `LOCAFACT_API_KEY` — Pass your LocaFact API key for watermark-free / higher-quota renders
+- `LOCAFACT_MCP_URL` — Override MCP endpoint (defaults to `https://locafact.com/mcp`)
+
 ## Available MCP Tools
 
-1. **`list_templates`** — Discover all 14 commercial templates (OpenGraph SaaS cards, LinkedIn carousels, testimonials, changelogs, certificates, promo banners, comparison graphics) and their schema parameters.
-2. **`render_image`** — Deterministically render any template to crisp PNG or SVG via edge WASM (`~100ms`).
+1. **`list_templates`** — List all 14 commercial templates (OpenGraph cards, LinkedIn/IG 4:5 carousels, testimonials, changelogs, MRR milestone sparklines, certificates, promo banners, receipts, comparison cards) and their JSON parameters.
+2. **`render_image`** — Render any template to crisp deterministic PNG or SVG on Cloudflare Edge WASM (`~100ms`).
 3. **`inspect_site_og`** — Audit any live website's OpenGraph, Twitter Card, and social preview metadata.
+
+## Try on Glama MCP Directory
+
+Explore this server on the [Glama MCP Servers Directory](https://glama.ai/mcp/servers) ([locafact-render-mcp listing](https://glama.ai/mcp/servers/@applecore2002-sketch/locafact-render-mcp)), where you can:
+- Browse the server's tools and check its quality score
+- Test the server online using MCP Inspector before installing
 
 ## Quick HTTP / HTML Usage
 
