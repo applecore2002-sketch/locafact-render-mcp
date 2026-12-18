@@ -1,0 +1,31 @@
+{
+  "name": "locafact-render-mcp",
+  "version": "1.0.0",
+  "description": "Stdio MCP bridge for LocaFact Render — deterministic PNG/SVG rendering API (14 templates) and live website OpenGraph auditor on Cloudflare Edge (https://locafact.com/mcp)",
+  "type": "module",
+  "bin": {
+    "locafact-render-mcp": "./index.mjs"
+  },
+  "main": "./index.mjs",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "og-image",
+    "png",
+    "svg",
+    "cloudflare-workers",
+    "locafact"
+  ],
+  "homepage": "https://locafact.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/applecore2002-sketch/locafact-render-mcp.git"
+  },
+  "license": "MIT"
+}
