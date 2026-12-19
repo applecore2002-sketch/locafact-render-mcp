@@ -1,0 +1,10 @@
+{
+  "name": "locafact-render",
+  "version": "1.0.0",
+  "description": "Deterministic SVG-to-PNG image API & MCP server on Cloudflare Edge (14 templates, OG auditor).",
+  "mcpServers": {
+    "locafact-render": {
+      "httpUrl": "https://locafact.com/mcp"
+    }
+  }
+}

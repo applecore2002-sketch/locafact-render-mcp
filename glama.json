@@ -1,0 +1,22 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "io.github.applecore2002-sketch/locafact-render-mcp",
+  "title": "LocaFact Render MCP",
+  "description": "Deterministic SVG-to-PNG image API & MCP server on Cloudflare Edge (14 templates, OG auditor).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "websiteUrl": "https://locafact.com/",
+  "repository": {
+    "url": "https://github.com/applecore2002-sketch/locafact-render-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://locafact.com/mcp"
+    }
+  ],
+  "maintainers": [
+    "applecore2002-sketch"
+  ]
+}
