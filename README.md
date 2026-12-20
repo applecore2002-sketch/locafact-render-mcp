@@ -1,15 +1,16 @@
 # LocaFact Render MCP
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp)
+
 ![LocaFact Render Edge API](https://locafact.com/v1/img?template=og-saas&badge=EDGE+WASM+MCP+SERVER&title=Deterministic+PNG+%26+OpenGraph+API+for+AI+Agents&subtitle=14+commercial+templates+rendered+in+~100ms+on+Cloudflare+Edge&brand=locafact.com&metricLabel=LATENCY&metricValue=~100ms)
 
-Deterministic **PNG & OpenGraph image rendering API** and **MCP Server** (native **Streamable HTTP** + local **stdio** bridge) powered by `@resvg/resvg-wasm` + static typography on Cloudflare Edge (~100ms cold/warm edge latency, zero Puppeteer).
+Deterministic **PNG & OpenGraph image rendering API** and **MCP Server** (native **Streamable HTTP** + local **stdio** bridge) powered by `@resvg/resvg-wasm` + static typography on Cloudflare Edge (~100ms edge latency, zero Puppeteer, zero AI text typos).
 
-- **Live Studio (No Signup Required):** https://locafact.com/
+- **Try Free in 4 Seconds (Render 3 of Your Own Headlines, No Signup):** https://locafact.com/workflows?utm_source=github_mcp#try3
+- **Unlock Watermark-Free Pack ($39 once · 3,000 renders total · Credits never expire):** https://locafact.com/pricing?utm_source=github_mcp
+- **Live Template Studio:** https://locafact.com/?utm_source=github_mcp
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
-- **API & MCP Docs:** https://locafact.com/docs
-- **Companion Edge Tools:**
-  - [LocaFact Forms API](https://locafact.com/2) — Static Form Backend
-  - [WPExport](https://locafact.com/3) — WordPress Theme Exporter
+- **API & MCP Docs:** https://locafact.com/docs?utm_source=github_mcp
 
 ## Option 1: Remote Streamable HTTP (Zero Local Install)
 
@@ -41,7 +42,7 @@ Run the lightweight zero-dependency stdio-to-Streamable-HTTP bridge included in 
 ```
 
 Optional environment variables:
-- `LOCAFACT_API_KEY` — Pass your LocaFact API key for watermark-free / higher-quota renders
+- `LOCAFACT_API_KEY` — Pass your LocaFact API key for watermark-free production renders
 - `LOCAFACT_MCP_URL` — Override MCP endpoint (defaults to `https://locafact.com/mcp`)
 
 ## Available MCP Tools
@@ -50,11 +51,10 @@ Optional environment variables:
 2. **`render_image`** — Render any template to crisp deterministic PNG or SVG on Cloudflare Edge WASM (`~100ms`).
 3. **`inspect_site_og`** — Audit any live website's OpenGraph, Twitter Card, and social preview metadata.
 
-## Try on Glama MCP Directory
+## Try on Directories
 
-Explore this server on the [Glama MCP Servers Directory](https://glama.ai/mcp/servers) ([locafact-render-mcp listing](https://glama.ai/mcp/servers/@applecore2002-sketch/locafact-render-mcp)), where you can:
-- Browse the server's tools and check its quality score
-- Test the server online using MCP Inspector before installing
+- [mcpservers.org listing](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp) (Approved & Live)
+- [Glama MCP Servers Directory](https://glama.ai/mcp/servers/@applecore2002-sketch/locafact-render-mcp)
 
 ## Quick HTTP / HTML Usage
 
@@ -66,6 +66,6 @@ One-line dynamic OpenGraph image tag:
 
 ## Pricing
 
-- **Free Tier:** 50 renders / month
-- **Founding Lifetime Pass:** $39 one-time at https://locafact.com/pricing
-- **Monthly Plans:** $29 / $79 / $199 per month
+- **Free Preview:** 50 watermarked renders / month (no signup needed to test)
+- **One-Time Render Pack:** **$39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill** — https://locafact.com/pricing?utm_source=github_mcp
+- **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (50,000/mo)
