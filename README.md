@@ -48,13 +48,13 @@ Optional environment variables:
 ## Available MCP Tools
 
 1. **`list_templates`** — List all 14 commercial templates (OpenGraph cards, LinkedIn/IG 4:5 carousels, testimonials, changelogs, MRR milestone sparklines, certificates, promo banners, receipts, comparison cards) and their JSON parameters.
-2. **`render_image`** — Render any template to crisp deterministic PNG or SVG on Cloudflare Edge WASM (`~100ms`).
+2. **`render_image`** — Render any template to crisp deterministic PNG or SVG on Cloudflare Edge WASM (`~100ms`). Paid renders return per-render HMAC-signed URLs (`wid` + `sig`) with zero raw API key exposure.
 3. **`inspect_site_og`** — Audit any live website's OpenGraph, Twitter Card, and social preview metadata.
 
 ## Try on Directories
 
 - [mcpservers.org listing](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp) (Approved & Live)
-- [Glama MCP Servers Directory](https://glama.ai/mcp/servers/@applecore2002-sketch/locafact-render-mcp)
+- [awesome-cloudflare ecosystem](https://github.com/zhuima/awesome-cloudflare) (Merged & Live)
 
 ## Quick HTTP / HTML Usage
 
@@ -68,4 +68,4 @@ One-line dynamic OpenGraph image tag:
 
 - **Free Preview:** 50 watermarked renders / month (no signup needed to test)
 - **One-Time Render Pack:** **$39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill** — https://locafact.com/pricing?utm_source=github_mcp
-- **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (50,000/mo)
+- **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (60,000/mo)

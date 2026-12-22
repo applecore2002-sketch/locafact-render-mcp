@@ -68,7 +68,7 @@ Renders a template to an image.
 1. Call `list_templates` and pick a template that matches the request.
 2. Collect the template's required inputs from the user; ask instead of inventing values.
 3. Call `render_image` with the template and inputs.
-4. Return the resulting image (PNG or SVG) or its URL, exactly as the server returns it.
+4. Return the resulting image (PNG or SVG) or its URL, exactly as the server returns it (paid image URLs use per-render HMAC signatures with `wid` + `sig` and contain no raw API keys).
 
 ### `inspect_site_og`
 
@@ -91,6 +91,7 @@ Confirm current terms at https://locafact.com/ before quoting them as final.
 - $39 once: 3,000 watermark-free renders total. Credits never expire. No monthly refill.
 - Starter: $29/mo for 3,000 renders per month.
 - Pro: $79/mo for 15,000 renders per month.
+- Scale: $199/mo for 60,000 renders per month.
 
 ## Credentials
 
