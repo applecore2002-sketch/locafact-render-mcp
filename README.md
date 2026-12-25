@@ -7,10 +7,18 @@
 Connect AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Gemini CLI) to **LocaFact Render** (`https://locafact.com/mcp`) via native **Streamable HTTP** or the zero-dependency local **stdio** bridge in this repository. Agents can discover 14 deterministic SVG-to-PNG templates, render repeatable branded social/marketing cards with zero generative text typos, and audit any public website's OpenGraph & Twitter Card metadata.
 
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
-- **Try Free in Browser (Render 3 of Your Own Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp#try3
-- **Live Template Studio:** https://locafact.com/?utm_source=github_mcp
-- **API & MCP Docs:** https://locafact.com/docs?utm_source=github_mcp
-- **One-Time Render Pack ($39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)):** https://locafact.com/pricing?utm_source=github_mcp
+- **Try Free in Browser (3 Custom Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold#try3
+- **Live Template Studio & Docs:** https://locafact.com/?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold · https://locafact.com/docs?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold
+- **Pricing:** Free previews (`50 watermarked renders/month, no API key`) · **$39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)** → https://locafact.com/pricing?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold
+
+### Zero-Key `curl` Smoke Test (No Account Required)
+
+```bash
+curl -sS -X POST https://locafact.com/v1/render \
+  -H "Content-Type: application/json" \
+  -d '{"template":"og-blog","format":"png","response":"binary","params":{"badge":"MCP PREVIEW","title":"Deterministic PNG Cards for AI Agents","subtitle":"Key-free preview via POST /v1/render","brand":"locafact.com","accent":"#6366f1"}}' \
+  --output preview.png
+```
 
 > **Zero-Auth Free Preview:** Free previews (up to 50 watermarked renders/month; anonymous IP rate limit 60 renders/hour) require **no API key and no signup** — connect straight to `https://locafact.com/mcp` and start calling tools immediately. `LOCAFACT_API_KEY` (via `Authorization: Bearer ...` or `X-API-Key`) is only needed for watermark-free production renders.
 
