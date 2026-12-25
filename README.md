@@ -6,15 +6,19 @@
 
 Deterministic **PNG & OpenGraph image rendering API** and **MCP Server** (native **Streamable HTTP** + local **stdio** bridge) powered by `@resvg/resvg-wasm` + static typography on Cloudflare Edge (~100ms edge latency, zero Puppeteer, zero AI text typos).
 
-- **Try Free in 4 Seconds (Render 3 of Your Own Headlines, No Signup):** https://locafact.com/workflows?utm_source=github_mcp#try3
-- **Unlock Watermark-Free Pack ($39 once · 3,000 renders total · Credits never expire):** https://locafact.com/pricing?utm_source=github_mcp
+- **Try Free in Browser (Render 3 of Your Own Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp#try3
+- **Unlock Watermark-Free Pack ($39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill):** https://locafact.com/pricing?utm_source=github_mcp
 - **Live Template Studio:** https://locafact.com/?utm_source=github_mcp
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
 - **API & MCP Docs:** https://locafact.com/docs?utm_source=github_mcp
 
+> **Zero-Auth Free Preview:** Free previews (up to 50 watermarked renders/month) require **no API key and no signup** — connect straight to `https://locafact.com/mcp` and start calling tools immediately. `LOCAFACT_API_KEY` (or an `Authorization: Bearer ...` header) is only needed for watermark-free production renders.
+
 ## Option 1: Remote Streamable HTTP (Zero Local Install)
 
-Connect Claude Desktop, Cursor, or Windsurf directly to the Cloudflare Edge MCP endpoint:
+### Claude Desktop, Cursor & Windsurf
+
+Connect directly to the Cloudflare Edge MCP endpoint:
 
 ```json
 {
@@ -25,6 +29,21 @@ Connect Claude Desktop, Cursor, or Windsurf directly to the Cloudflare Edge MCP 
   }
 }
 ```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "locafact-render": {
+      "type": "http",
+      "url": "https://locafact.com/mcp"
+    }
+  }
+}
+```
+
+*Need watermark-free production renders? Add `"headers": { "Authorization": "Bearer YOUR_LOCAFACT_API_KEY" }` to the server config above.*
 
 ## Option 2: Local Stdio MCP Bridge (Node.js 18+)
 
@@ -41,8 +60,8 @@ Run the lightweight zero-dependency stdio-to-Streamable-HTTP bridge included in 
 }
 ```
 
-Optional environment variables:
-- `LOCAFACT_API_KEY` — Pass your LocaFact API key for watermark-free production renders
+Optional environment variables (leave unset for zero-auth free previews):
+- `LOCAFACT_API_KEY` — Only needed for watermark-free production renders (not required for free preview)
 - `LOCAFACT_MCP_URL` — Override MCP endpoint (defaults to `https://locafact.com/mcp`)
 
 ## Available MCP Tools
@@ -53,6 +72,7 @@ Optional environment variables:
 
 ## Try on Directories
 
+- [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=locafact) (Live)
 - [mcpservers.org listing](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp) (Approved & Live)
 - [awesome-cloudflare ecosystem](https://github.com/zhuima/awesome-cloudflare) (Merged & Live)
 
@@ -66,6 +86,6 @@ One-line dynamic OpenGraph image tag:
 
 ## Pricing
 
-- **Free Preview:** 50 watermarked renders / month (no signup needed to test)
+- **Free Preview:** 50 watermarked previews/month, no signup, no API key
 - **One-Time Render Pack:** **$39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill** — https://locafact.com/pricing?utm_source=github_mcp
 - **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (60,000/mo)
