@@ -2,23 +2,23 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp)
 
-![LocaFact Render Edge API](https://locafact.com/v1/img?template=og-saas&badge=EDGE+WASM+MCP+SERVER&title=Deterministic+PNG+%26+OpenGraph+API+for+AI+Agents&subtitle=14+commercial+templates+rendered+in+~100ms+on+Cloudflare+Edge&brand=locafact.com&metricLabel=LATENCY&metricValue=~100ms)
+![LocaFact Render Edge API](https://locafact.com/v1/img?template=og-saas&badge=CLOUDFLARE+EDGE+MCP+SERVER&title=Deterministic+PNG+%26+OpenGraph+API+for+AI+Agents&subtitle=14+deterministic+templates+rendered+with+resvg-wasm+on+Cloudflare+Edge&brand=locafact.com&metricLabel=TEMPLATES&metricValue=14+READY)
 
-Deterministic **PNG & OpenGraph image rendering API** and **MCP Server** (native **Streamable HTTP** + local **stdio** bridge) powered by `@resvg/resvg-wasm` + static typography on Cloudflare Edge (~100ms edge latency, zero Puppeteer, zero AI text typos).
+Connect AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Gemini CLI) to **LocaFact Render** (`https://locafact.com/mcp`) via native **Streamable HTTP** or the zero-dependency local **stdio** bridge in this repository. Agents can discover 14 deterministic SVG-to-PNG templates, render repeatable branded social/marketing cards with zero generative text typos, and audit any public website's OpenGraph & Twitter Card metadata.
 
-- **Try Free in Browser (Render 3 of Your Own Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp#try3
-- **Unlock Watermark-Free Pack ($39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill):** https://locafact.com/pricing?utm_source=github_mcp
-- **Live Template Studio:** https://locafact.com/?utm_source=github_mcp
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
+- **Try Free in Browser (Render 3 of Your Own Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp#try3
+- **Live Template Studio:** https://locafact.com/?utm_source=github_mcp
 - **API & MCP Docs:** https://locafact.com/docs?utm_source=github_mcp
+- **One-Time Render Pack ($39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)):** https://locafact.com/pricing?utm_source=github_mcp
 
-> **Zero-Auth Free Preview:** Free previews (up to 50 watermarked renders/month) require **no API key and no signup** — connect straight to `https://locafact.com/mcp` and start calling tools immediately. `LOCAFACT_API_KEY` (or an `Authorization: Bearer ...` header) is only needed for watermark-free production renders.
+> **Zero-Auth Free Preview:** Free previews (up to 50 watermarked renders/month; anonymous IP rate limit 60 renders/hour) require **no API key and no signup** — connect straight to `https://locafact.com/mcp` and start calling tools immediately. `LOCAFACT_API_KEY` (via `Authorization: Bearer ...` or `X-API-Key`) is only needed for watermark-free production renders.
 
 ## Option 1: Remote Streamable HTTP (Zero Local Install)
 
 ### Claude Desktop, Cursor & Windsurf
 
-Connect directly to the Cloudflare Edge MCP endpoint:
+Connect directly to the hosted Cloudflare Edge MCP endpoint:
 
 ```json
 {
@@ -28,6 +28,12 @@ Connect directly to the Cloudflare Edge MCP endpoint:
     }
   }
 }
+```
+
+### Claude Code
+
+```bash
+claude mcp add --transport http locafact-render https://locafact.com/mcp
 ```
 
 ### VS Code (`.vscode/mcp.json`)
@@ -43,7 +49,7 @@ Connect directly to the Cloudflare Edge MCP endpoint:
 }
 ```
 
-*Need watermark-free production renders? Add `"headers": { "Authorization": "Bearer YOUR_LOCAFACT_API_KEY" }` to the server config above.*
+*Need watermark-free production renders? Add `"headers": { "Authorization": "Bearer YOUR_LOCAFACT_API_KEY" }` (or `"X-API-Key": "YOUR_LOCAFACT_API_KEY"`) to the server config above.*
 
 ## Option 2: Local Stdio MCP Bridge (Node.js 18+)
 
@@ -61,16 +67,24 @@ Run the lightweight zero-dependency stdio-to-Streamable-HTTP bridge included in 
 ```
 
 Optional environment variables (leave unset for zero-auth free previews):
-- `LOCAFACT_API_KEY` — Only needed for watermark-free production renders (not required for free preview)
+- `LOCAFACT_API_KEY` — Optional key for watermark-free production renders (not required for free previews)
 - `LOCAFACT_MCP_URL` — Override MCP endpoint (defaults to `https://locafact.com/mcp`)
 
 ## Available MCP Tools
 
-1. **`list_templates`** — List all 14 commercial templates (OpenGraph cards, LinkedIn/IG 4:5 carousels, testimonials, changelogs, MRR milestone sparklines, certificates, promo banners, receipts, comparison cards) and their JSON parameters.
-2. **`render_image`** — Render any template to crisp deterministic PNG or SVG on Cloudflare Edge WASM (`~100ms`). Paid renders return per-render HMAC-signed URLs (`wid` + `sig`) with zero raw API key exposure.
-3. **`inspect_site_og`** — Audit any live website's OpenGraph, Twitter Card, and social preview metadata.
+| Tool | Behavior & Annotations | When to Use |
+|---|---|---|
+| **`list_templates`** | Read-only · Non-destructive · Idempotent · Closed-world · No auth · No quota | Call first to inspect all 14 built-in template IDs, pixel dimensions, and exact parameter keys before rendering. |
+| **`render_image`** | Non-destructive · Closed-world · Records 1 render credit per call · Optional auth | Render a deterministic PNG from a template ID (`og-saas`, `og-blog`, `launch-card`, `testimonial-card`, `changelog-card`, `metric-milestone`, `linkedin-carousel`, `quote-card`, `ecommerce-promo`, `certificate-pro`, `invoice-receipt`, `comparison-vs`, `podcast-episode`, `job-card`). Returns a live PNG URL (HMAC-signed `wid` + `sig` on paid keys with zero raw API key exposure), HTML `og:image` meta tag, and optional inline base64 PNG (`include_base64: true`). |
+| **`inspect_site_og`** | Read-only · Non-destructive · Idempotent · Open-world (HTTP GET/HEAD) · No auth · No quota | Audit any public HTTP/HTTPS URL for missing or broken OpenGraph and Twitter Card tags, receive a 0–100 Social Preview Score, and get a replacement `og-saas` preview URL. Enforces SSRF protection against localhost and private IP ranges. |
 
-## Try on Directories
+## Scope & Limits
+
+- **Deterministic templates only:** Renders 14 fixed SVG-to-PNG templates via `@resvg/resvg-wasm` — not for photorealistic or generative AI imagery.
+- **Bundled typography:** Inter (Regular, SemiBold, ExtraBold) and JetBrains Mono (Medium) only.
+- **Security:** Paid image URLs use per-render HMAC signatures (`wid` + `sig`) and never embed raw API keys in shareable URLs or HTML snippets.
+
+## Directories & Ecosystem
 
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=locafact) (Live)
 - [mcpservers.org listing](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp) (Approved & Live)
@@ -86,6 +100,10 @@ One-line dynamic OpenGraph image tag:
 
 ## Pricing
 
-- **Free Preview:** 50 watermarked previews/month, no signup, no API key
-- **One-Time Render Pack:** **$39 once · 3,000 watermark-free renders total · Credits never expire · No monthly refill** — https://locafact.com/pricing?utm_source=github_mcp
+- **Free Preview:** Up to 50 watermarked previews/month (anonymous rate limit 60 renders/hour per IP), no signup, no API key
+- **One-Time Render Pack:** **$39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)** — https://locafact.com/pricing?utm_source=github_mcp
 - **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (60,000/mo)
+
+## License
+
+[MIT](./LICENSE) © 2026 LocaFact

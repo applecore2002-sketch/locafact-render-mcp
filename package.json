@@ -1,5 +1,6 @@
 {
   "name": "locafact-render-mcp",
+  "mcpName": "io.github.applecore2002-sketch/locafact-render-mcp",
   "version": "1.0.0",
   "description": "Stdio MCP bridge for LocaFact Render — deterministic PNG/SVG rendering API (14 templates) and live website OpenGraph auditor on Cloudflare Edge (https://locafact.com/mcp)",
   "type": "module",
