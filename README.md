@@ -1,5 +1,7 @@
 # LocaFact Render MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-applecore2002-sketch-locafact-render-mcp-341fb002/badge.svg)](https://www.tensorblock.co/mcp/servers/github-applecore2002-sketch-locafact-render-mcp-341fb002)
+
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp)
 
 ![LocaFact Render Edge API](https://locafact.com/v1/img?template=og-saas&badge=CLOUDFLARE+EDGE+MCP+SERVER&title=Deterministic+PNG+%26+OpenGraph+API+for+AI+Agents&subtitle=14+deterministic+templates+rendered+with+resvg-wasm+on+Cloudflare+Edge&brand=locafact.com&metricLabel=TEMPLATES&metricValue=14+READY)
