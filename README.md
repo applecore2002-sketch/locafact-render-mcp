@@ -109,8 +109,8 @@ One-line dynamic OpenGraph image tag:
 ## Pricing
 
 - **Free Preview:** Up to 50 watermarked previews/month (anonymous rate limit 60 renders/hour per IP), no signup, no API key
-- **One-Time Render Pack:** **$39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)** — https://locafact.com/pricing?utm_source=github_mcp
-- **Monthly Subscriptions:** Starter $29/mo (3,000/mo, Batch API included) · Pro $79/mo (15,000/mo) · Scale $199/mo (60,000/mo)
+- **One-Time Render Pack:** **$39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)** — https://locafact.com/pricing?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_pricing
+- **14-Day Refund Policy:** One-time purchase via Creem (no recurring subscription) — https://locafact.com/refund-policy
 
 ## License
 
