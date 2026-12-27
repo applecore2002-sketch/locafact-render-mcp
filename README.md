@@ -10,7 +10,7 @@ Connect AI agents (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Gemin
 
 - **Streamable HTTP MCP Endpoint:** `https://locafact.com/mcp`
 - **Try Free in Browser (3 Custom Headlines, No Signup, No API Key):** https://locafact.com/workflows?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold#try3
-- **No-Code Bulk CSV / Spreadsheet → PNG ZIP (up to 50 rows in browser):** https://locafact.com/tools/csv-to-png-bulk?utm_source=github_mcp&utm_medium=readme&utm_campaign=csv_bulk
+- **No-Code Bulk CSV / Spreadsheet → PNG ZIP (up to 100 rows in browser):** https://locafact.com/tools/csv-to-png-bulk?utm_source=github_mcp&utm_medium=readme&utm_campaign=csv_bulk · **Bulk Certificates (1600×1131 named by recipient):** https://locafact.com/tools/certificate-generator?utm_source=github_mcp&utm_medium=readme&utm_campaign=cert_bulk
 - **Live Template Studio & Docs:** https://locafact.com/?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold · https://locafact.com/docs?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold
 - **Pricing:** Free previews (`50 watermarked renders/month, no API key`) · **$39 one-time for 3,000 watermark-free renders, never expires (no monthly refill)** → https://locafact.com/pricing?utm_source=github_mcp&utm_medium=readme&utm_campaign=repo_topfold
 
