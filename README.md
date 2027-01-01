@@ -41,6 +41,14 @@ Connect directly to the hosted Cloudflare Edge MCP endpoint:
 }
 ```
 
+### Gemini CLI Extension (Zero-Config Install)
+
+Install directly via [`gemini-extension.json`](./gemini-extension.json):
+
+```bash
+gemini extensions install https://github.com/applecore2002-sketch/locafact-render-mcp
+```
+
 ### Claude Code
 
 ```bash
