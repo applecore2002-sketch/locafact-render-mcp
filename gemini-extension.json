@@ -6,5 +6,6 @@
     "locafact-render": {
       "httpUrl": "https://locafact.com/mcp"
     }
-  }
+  },
+  "contextFileName": "GEMINI.md"
 }
