@@ -1,5 +1,7 @@
 # LocaFact Render MCP
 
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-applecore2002-sketch-locafact-render-mcp-341fb002/badge.svg)](https://www.tensorblock.co/mcp/servers/github-applecore2002-sketch-locafact-render-mcp-341fb002)
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/applecore2002-sketch/locafact-render-mcp)
